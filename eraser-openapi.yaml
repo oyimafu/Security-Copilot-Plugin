@@ -1,0 +1,36 @@
+﻿openapi: 3.0.0
+
+info:
+  title: Eraser API
+  description: API for generating diagrams using Eraser
+  version: "1.0.0"
+
+servers:
+  - url: https://app.eraser.io
+
+paths:
+  /api/render/elements:
+    post:
+      operationId: RenderDiagram
+      summary: Generate a diagram from text
+      description: |
+        Generates diagrams using Eraser based on input text.
+        #ExamplePrompts Generate a security incident diagram
+        #ExamplePrompts Draw an attack flow diagram
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                text:
+                  type: string
+                  example: Draw a phishing attack flow
+      responses:
+        "200":
+          description: Diagram generated successfully
+          content:
+            application/json:
+              schema:
+                type: object
