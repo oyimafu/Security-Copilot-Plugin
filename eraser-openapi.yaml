@@ -12,25 +12,26 @@ paths:
   /api/render/elements:
     post:
       operationId: RenderDiagram
-      summary: Generate a diagram from text
+      summary: Render a diagram from structured text
       description: |
-        Generates diagrams using Eraser based on input text.
-        #ExamplePrompts Generate a security incident diagram
-        #ExamplePrompts Draw an attack flow diagram
+        Renders diagrams from structured diagram instructions.
+        Input text should describe nodes and flow using arrows.
+
+        #ExamplePrompts
+        Draw this flow: User -> Email Gateway -> Phishing Email -> Attacker
+        Create a diagram: Web Server -> App Server -> Database
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
+              required:
+                - text
               properties:
                 text:
                   type: string
-                  example: Draw a phishing attack flow
-      responses:
-        "200":
-          description: Diagram generated successfully
-          content:
-            application/json:
-              schema:
-                type: object
+                  description: >
+                    Diagram instructions using arrows or structured flow.
+                  example: User -> Email Gateway -> Phishing Email -> Attacker
+
