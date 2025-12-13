@@ -1,0 +1,54 @@
+﻿openapi: 3.0.1
+
+info:
+  title: Qualys Cloud API
+  description: API for retrieving asset and vulnerability data from Qualys
+  version: "1.0.0"
+
+servers:
+  - url: https://qualysapi.qg1.apps.qualys.co.uk
+
+paths:
+  /api/2.0/fo/asset/host:
+    get:
+      operationId: GetHostAssets
+      summary: Get host asset inventory
+      description: |
+        Retrieves host asset information from Qualys.
+        #ExamplePrompts List assets from Qualys
+      parameters:
+        - in: query
+          name: action
+          schema:
+            type: string
+            example: list
+          required: true
+      responses:
+        "200":
+          description: Asset data returned
+          content:
+            application/xml:
+              schema:
+                type: string
+
+  /api/2.0/fo/asset/host/vm/detection:
+    get:
+      operationId: GetVulnerabilities
+      summary: Get vulnerability detections
+      description: |
+        Retrieves vulnerability findings from Qualys.
+        #ExamplePrompts Get critical vulnerabilities from Qualys
+      parameters:
+        - in: query
+          name: action
+          schema:
+            type: string
+            example: list
+          required: true
+      responses:
+        "200":
+          description: Vulnerability data returned
+          content:
+            application/xml:
+              schema:
+                type: string
