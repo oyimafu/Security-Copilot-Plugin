@@ -1,0 +1,41 @@
+﻿openapi: 3.0.1
+
+info:
+  title: Tenable.io API
+  description: API for retrieving vulnerabilities and assets from Tenable.io
+  version: "1.0.0"
+
+servers:
+  - url: https://cloud.tenable.com
+
+paths:
+  /workbenches/vulnerabilities:
+    get:
+      operationId: GetVulnerabilities
+      summary: Get vulnerabilities from Tenable.io
+      description: |
+        Retrieves vulnerability data from Tenable.io.
+        #ExamplePrompts Get critical vulnerabilities from Tenable
+        #ExamplePrompts Show top vulnerabilities by severity
+      responses:
+        "200":
+          description: Vulnerability data returned
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /workbenches/assets:
+    get:
+      operationId: GetAssets
+      summary: Get assets from Tenable.io
+      description: |
+        Retrieves asset inventory from Tenable.io.
+        #ExamplePrompts List assets from Tenable
+      responses:
+        "200":
+          description: Asset data returned
+          content:
+            application/json:
+              schema:
+                type: object
